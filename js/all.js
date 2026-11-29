@@ -26,14 +26,14 @@
 
     $(document).ready(function(){
 
-        // Page loader — dismiss when images ready, but no longer than 2s on slow connections
+        // Page loader — remove from DOM after 2s max (vanilla JS, avoids iOS Safari
+        // compositor bug where fadeOut on position:fixed + CSS animation gets stuck)
         var loaderDone = false;
         function dismissLoader() {
-            if (!loaderDone) {
-                loaderDone = true;
-                $(".page-loader div").fadeOut();
-                $(".page-loader").delay(200).fadeOut("slow");
-            }
+            if (loaderDone) return;
+            loaderDone = true;
+            var el = document.querySelector('.page-loader');
+            if (el) el.parentNode.removeChild(el);
         }
         setTimeout(dismissLoader, 2000);
         $("body").imagesLoaded(dismissLoader);
