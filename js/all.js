@@ -7,21 +7,13 @@
      --------------------------------------------- */
     
     $(window).on('load', function(){
-        
-        // Page loader
-        
-        $("body").imagesLoaded(function(){
-            $(".page-loader div").fadeOut();
-            $(".page-loader").delay(200).fadeOut("slow");
-        });
-        
-        
+
         initWorkFilter();
         init_scroll_navigate();
-        
+
         $(window).trigger("scroll");
         $(window).trigger("resize");
-        
+
         // Hash menu forwarding
         if ((window.location.hash) && ($(window.location.hash).length)){
             var hash_offset = $(window.location.hash).offset().top;
@@ -29,12 +21,24 @@
                 scrollTop: hash_offset
             });
         }
-        
+
     });
-    
+
     $(document).ready(function(){
-        
-        $(window).trigger("resize");            
+
+        // Page loader — dismiss when images ready, but no longer than 2s on slow connections
+        var loaderDone = false;
+        function dismissLoader() {
+            if (!loaderDone) {
+                loaderDone = true;
+                $(".page-loader div").fadeOut();
+                $(".page-loader").delay(200).fadeOut("slow");
+            }
+        }
+        setTimeout(dismissLoader, 2000);
+        $("body").imagesLoaded(dismissLoader);
+
+        $(window).trigger("resize");
         init_classic_menu();
         init_fullscreen_menu();
         init_side_panel();
